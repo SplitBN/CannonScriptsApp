@@ -1,0 +1,149 @@
+/* ===== Neon Cyber Theme (JavaFX-safe) ===== */
+
+/* App base */
+.root {
+    -fx-background-color:
+            radial-gradient(focus-angle 0deg, center 50% 0%, radius 85%, rgba(0,244,207,0.08), transparent),
+            linear-gradient(to bottom, rgba(58,134,255,0.05), rgba(0,0,0,0.25)),
+            #070b12;
+    -fx-text-fill: #eaf6ff;
+}
+
+/* Top toolbar */
+.tool-bar, .toolbar {
+    -fx-background-color: linear-gradient(#0e1522, #0a0f19);
+    -fx-padding: 10;
+    -fx-border-color: rgba(0,244,207,0.28);
+    -fx-border-width: 0 0 1 0;
+    -fx-background-insets: 0,1;
+    -fx-effect: dropshadow(gaussian, rgba(0,244,207,0.12), 12, 0.2, 0, 6);
+}
+
+/* Tabs: minimal chrome, glowing active underline */
+.tab-pane .tab-header-background { -fx-background-color: transparent; }
+.tab-pane .tab-header-area      { -fx-background-color: transparent; }
+.tab { -fx-background-color: transparent; }
+.tab:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent rgba(0,244,207,0.45) transparent;
+    -fx-border-width: 0 0 2 0;
+}
+.tab-label {
+    -fx-text-fill: #b7c6d9;
+    -fx-font-weight: 600;
+}
+.tab:selected .tab-label { -fx-text-fill: #00f4cf; }
+
+/* Buttons */
+.button {
+    -fx-background-color:
+            linear-gradient(#0f1828, #0a121e),
+            linear-gradient(from 0% 0% to 0% 100%, rgba(0,244,207,0.18), transparent);
+    -fx-text-fill: #eaf6ff;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+    -fx-border-color: rgba(0,244,207,0.28);
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,244,207,0.18), 10, 0.3, 0, 2);
+}
+.button:hover {
+    -fx-background-color:
+            linear-gradient(#122035, #0c1626),
+            linear-gradient(from 0% 0% to 0% 100%, rgba(58,134,255,0.22), transparent);
+}
+.button:pressed { -fx-translate-y: 1; }
+.button:disabled { -fx-opacity: 0.55; }
+
+/* Status + counter chips (use Label with style classes: 'chip status-chip' and 'chip count-chip') */
+.chip {
+    -fx-background-color: linear-gradient(to bottom, #0d1422, #0a111d);
+    -fx-background-radius: 999;
+    -fx-padding: 6 10 6 10;
+    -fx-border-radius: 999;
+    -fx-text-fill: #b7c6d9;
+    -fx-border-color: rgba(123,97,255,0.35);
+    -fx-effect: dropshadow(gaussian, rgba(58,134,255,0.22), 10, 0.3, 0, 2);
+}
+.status-chip.running { -fx-border-color: rgba(58,134,255,0.55); -fx-text-fill: #3a86ff; }
+.status-chip.done    { -fx-border-color: rgba(0,244,207,0.55);  -fx-text-fill: #00f4cf; }
+.status-chip.stopped { -fx-border-color: rgba(255,59,245,0.55); -fx-text-fill: #ff3bf5; }
+.count-chip          { -fx-border-color: rgba(0,244,207,0.45);  -fx-text-fill: #00f4cf; -fx-font-weight: 700; }
+
+/* SplitPane divider: neon line */
+.split-pane-divider {
+    -fx-padding: 0 2 0 2;
+    -fx-background-color: linear-gradient(to bottom,
+    rgba(0,244,207,0.38),
+    rgba(58,134,255,0.20),
+    rgba(123,97,255,0.28));
+}
+
+/* ===== Left params pane (ScrollPane) ===== */
+/* Give the ScrollPane node id 'params-pane' in code */
+#params-pane {
+    -fx-background-color:
+            linear-gradient(to bottom right, rgba(16,26,42,0.75), rgba(11,18,29,0.75));
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-padding: 10;
+    -fx-effect:
+            dropshadow(gaussian, rgba(0,244,207,0.12), 16, 0.3, 0, 6),
+            innershadow(gaussian, rgba(0,0,0,0.35), 14, 0.5, 0, 2);
+}
+/* Kill white viewports/content */
+#params-pane > .viewport              { -fx-background-color: transparent; -fx-background-insets: 0; }
+#params-pane > .viewport > .content   { -fx-background-color: transparent; -fx-background-insets: 0; }
+#params-pane .grid-pane               { -fx-background-color: transparent; -fx-background-insets: 0; }
+
+/* Inputs inside params */
+#params-pane .label                 { -fx-text-fill: #b7c6d9; }
+#params-pane .text-field,
+#params-pane .combo-box-base,
+#params-pane .spinner,
+#params-pane .choice-box {
+    -fx-background-color: #0f1726, #0a121e;
+    -fx-background-insets: 0,1;
+    -fx-background-radius: 10;
+    -fx-text-fill: #eaf6ff;
+    -fx-border-color: rgba(0,244,207,0.18);
+    -fx-border-radius: 10;
+    -fx-padding: 6 10 6 10;
+}
+#params-pane .text-field:focused,
+#params-pane .combo-box-base:focused,
+#params-pane .spinner:focused,
+#params-pane .choice-box:focused {
+    -fx-effect: dropshadow(gaussian, rgba(0,244,207,0.25), 10, 0.3, 0, 0);
+    -fx-border-color: rgba(0,244,207,0.38);
+}
+#params-pane .check-box .box {
+    -fx-background-color: #0f1726;
+    -fx-border-color: rgba(0,244,207,0.18);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+#params-pane .check-box:selected .mark { -fx-background-color: #00f4cf; }
+
+/* ===== Right console (TextArea) ===== */
+/* Give the TextArea node id 'console' in code */
+#console {
+    -fx-control-inner-background: #070b12;
+    -fx-text-fill: #d7e6ff;
+    -fx-highlight-fill: #00f4cf;
+    -fx-highlight-text-fill: #001a14;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 12;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-effect:
+            dropshadow(gaussian, rgba(58,134,255,0.12), 18, 0.3, 0, 4),
+            innershadow(gaussian, rgba(0,0,0,0.35), 12, 0.4, 0, 2);
+}
+
+/* ProgressIndicator accent */
+.progress-indicator { -fx-progress-color: #00f4cf; }
+
+/* Global labels (outside chips) */
+.label.status-label { -fx-text-fill: #9fb0c8; -fx-font-weight: 600; }
+.label.counter-label { -fx-text-fill: #00f4cf; -fx-font-weight: 700; }

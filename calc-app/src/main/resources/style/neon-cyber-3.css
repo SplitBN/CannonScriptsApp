@@ -1,0 +1,395 @@
+/* ==== NEON CYBER v3.5 (no pseudos, no effects, literal sizes) ==== */
+
+/* ---------- Palette & globals ---------- */
+.root {
+    /* looked-up colors only (sizes are literals below) */
+    -nc-bg-0: #08101a;          /* page background (deep blue-navy) */
+    -nc-bg-1: #0b1422;          /* surfaces / cards */
+    -nc-bg-2: #0f1d31;          /* elevated surfaces */
+    -nc-stroke: rgba(0,244,207,0.22);
+    -nc-stroke-strong: rgba(0,244,207,0.38);
+    -nc-stroke-blue: rgba(58,134,255,0.30);
+
+    -nc-text: #e6f1ff;
+    -nc-text-subtle: #b7c6d9;
+    -nc-text-muted: #9fb0c8;
+
+    -nc-accent: #00f4cf;
+    -nc-accent-blue: #3a86ff;
+    -nc-accent-purple: #7b61ff;
+
+    /* scene background */
+    -fx-background-color:
+            linear-gradient(rgba(0,244,207,0.06) 0%, transparent 70%),
+            linear-gradient(rgba(58,134,255,0.06) 0%, rgba(0,0,0,0.30) 100%),
+            -nc-bg-0;
+    -fx-text-fill: -nc-text;
+
+    /* focus & selection */
+    -fx-accent: -nc-accent;
+    -fx-focus-color: -nc-accent;
+    -fx-faint-focus-color: rgba(0,244,207,0.10);
+
+    /* list/table selection without pseudos */
+    -fx-selection-bar: rgba(0,244,207,0.16);
+    -fx-selection-bar-text: -nc-text;
+    -fx-selection-bar-non-focused: rgba(0,244,207,0.10);
+
+    /* default inner bg */
+    -fx-control-inner-background: -nc-bg-1;
+    -fx-control-inner-background-alt: -nc-bg-1;
+}
+
+/* ---------- Top toolbar ---------- */
+.tool-bar, .toolbar {
+    -fx-background-color: linear-gradient(#0e1524 0%, #0a1120 100%);
+    -fx-padding: 10;
+    -fx-background-insets: 0;
+    -fx-border-color: -nc-stroke-blue;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* ---------- Tabs (static underline, no :selected) ---------- */
+.tab-pane .tab-header-background,
+.tab-pane .tab-header-area,
+.tab-pane .tab-content-area { -fx-background-color: transparent; }
+
+.tab {
+    -fx-background-color: transparent;
+    -fx-padding: 0.6em 1.0em;
+    -fx-border-color: transparent transparent -nc-stroke transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.tab .tab-label { -fx-text-fill: -nc-text-subtle; -fx-font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+.button {
+    -fx-background-insets: 0, 1;
+    -fx-background-color:
+            linear-gradient(#0f1a2d 0%, #0b1525 100%),
+            linear-gradient(rgba(0,244,207,0.14) 0%, transparent 100%);
+    -fx-background-radius: 12, 12;
+    -fx-text-fill: -nc-text;
+    -fx-padding: 8 14 8 14;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+}
+
+/* ToggleButton styled like Button (no state pseudos) */
+.toggle-button {
+    -fx-background-insets: 0, 1;
+    -fx-background-color:
+            linear-gradient(#12283e 0%, #0e2034 100%),
+            linear-gradient(rgba(0,244,207,0.18) 0%, transparent 100%);
+    -fx-background-radius: 12, 12;
+    -fx-text-fill: -nc-text;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+}
+
+/* ---------- Inputs ---------- */
+.text-field,
+.combo-box-base,
+.spinner,
+.choice-box {
+    -fx-background-insets: 0, 1;
+    -fx-background-color: -nc-bg-2, -nc-bg-1;
+    -fx-background-radius: 12, 12;
+    -fx-text-fill: -nc-text;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+    -fx-padding: 6 10 6 10;
+}
+
+/* Combo/list/tree popups (dark) */
+.list-view, .tree-view {
+    -fx-background-color: -nc-bg-1;
+    -fx-control-inner-background: -nc-bg-1;
+    -fx-background-insets: 0;
+    -fx-text-fill: -nc-text;
+    -fx-padding: 2;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+}
+.list-cell, .tree-cell {
+    -fx-text-fill: -nc-text;
+    -fx-background-color: transparent;
+    -fx-padding: 8 10 8 10;
+}
+
+/* ---------- ScrollPane & inner surfaces ---------- */
+.scroll-pane,
+.scroll-pane > .viewport,
+.scroll-pane > .viewport > .content,
+.scroll-pane .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* ---------- CheckBox / Radio ---------- */
+.check-box .box, .radio-button .radio {
+    -fx-background-color: -nc-bg-2;
+    -fx-border-color: -nc-stroke;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+/* marks/dots use -fx-accent from .root */
+
+/* ---------- TextArea / Console ---------- */
+#console,
+.text-area {
+    -fx-background-insets: 0;
+    -fx-control-inner-background: -nc-bg-0;
+    -fx-background-color: -nc-bg-0;
+    -fx-background-radius: 12;
+
+    -fx-text-fill: #d7e6ff;
+    -fx-highlight-fill: -nc-accent;
+    -fx-highlight-text-fill: #001a14;
+
+    -fx-border-color: -nc-stroke;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 12;
+}
+.text-area .content { -fx-background-color: transparent; }
+
+/* ---------- Progress / Sliders ---------- */
+.progress-indicator { -fx-progress-color: -nc-accent; }
+.progress-bar > .bar { -fx-background-color: -nc-accent; }
+.slider .track { -fx-background-color: #0d1a2b; }
+.slider .thumb { -fx-background-color: -nc-accent; }
+
+/* ---------- Chips ---------- */
+.chip {
+    -fx-background-color: linear-gradient(#0d1728 0%, #0a1322 100%);
+    -fx-background-radius: 999;
+    -fx-padding: 6 10 6 10;
+    -fx-border-radius: 999;
+    -fx-text-fill: -nc-text-subtle;
+    -fx-border-color: rgba(58,134,255,0.40);
+}
+/* optional chip variants via classes */
+.status-chip-running { -fx-border-color: rgba(58,134,255,0.55); -fx-text-fill: -nc-accent-blue; }
+.status-chip-done    { -fx-border-color: rgba(0,244,207,0.55);  -fx-text-fill: -nc-accent; }
+.status-chip-stopped { -fx-border-color: rgba(255,59,245,0.55); -fx-text-fill: #ff3bf5; }
+.count-chip          { -fx-border-color: rgba(0,244,207,0.45);  -fx-text-fill: -nc-accent; -fx-font-weight: 700; }
+
+.script-desc {
+    -fx-text-fill: -nc-text-muted;
+    -fx-font-size: 11.5px;
+    -fx-padding: 0 10 4 10;
+}
+
+/* ---------- SplitPane & divider ---------- */
+.split-pane {
+    -fx-background-color: linear-gradient(#0a1322 0%, #0f1b2e 100%);
+}
+.split-pane-divider {
+    -fx-padding: 0 2 0 2;
+    -fx-background-color: linear-gradient(
+            rgba(0,244,207,0.35) 0%,
+            rgba(58,134,255,0.22) 50%,
+            rgba(123,97,255,0.28) 100%
+    );
+}
+
+/* ---------- Tables (TableView) ---------- */
+.table-view {
+    -fx-background-color: -nc-bg-1;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(#0e1a2b 0%, #0a1424 100%);
+    -fx-background-insets: 0;
+    -fx-border-color: -nc-stroke-blue;
+    -fx-border-width: 0 0 1 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+}
+.table-view .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255,255,255,0.02);
+    -fx-border-width: 0 0 1 0;
+}
+.table-cell { -fx-text-fill: -nc-text; }
+
+/* ---------- Menus / Context menus ---------- */
+.menu-bar {
+    -fx-background-color: linear-gradient(#0d1627 0%, #0a1322 100%);
+    -fx-border-color: -nc-stroke-blue;
+    -fx-border-width: 0 0 1 0;
+}
+.context-menu {
+    -fx-background-color: -nc-bg-1;
+    -fx-background-insets: 0;
+    -fx-padding: 6;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+.menu-item { -fx-text-fill: -nc-text; }
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+    -fx-background-color: #0c182a;
+    -fx-text-fill: -nc-text;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -nc-stroke;
+}
+
+/* ---------- Scrollbars ---------- */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-background-radius: 12;
+}
+.scroll-bar .thumb {
+    -fx-background-color: linear-gradient(#13243a 0%, #0f1d31 100%);
+    -fx-background-radius: 12;
+    -fx-border-color: -nc-stroke;
+    -fx-border-radius: 12;
+}
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 4;
+}
+
+/* ---------- Params pane ---------- */
+#params-pane .label { -fx-text-fill: -nc-text-subtle; }
+#params-pane {
+    -fx-control-inner-background: transparent;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+}
+#params-pane > .viewport,
+#params-pane > .viewport > .content,
+#params-pane .grid-pane,
+#params-pane .corner { -fx-background-color: transparent; }
+
+/* ---------- Generic labels ---------- */
+.label { -fx-text-fill: -nc-text; }
+/* Card grouping for list inputs */
+.list-block {
+    -fx-background-color: rgba(13, 20, 34, 0.55);
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-border-color: linear-gradient(to bottom, rgba(0,244,207,0.35), rgba(58,134,255,0.25));
+    -fx-border-width: 0 0 0 3;       /* neon accent bar */
+    -fx-border-radius: 10;
+}
+
+.list-row { /* each item line */
+    -fx-background-color: transparent;
+}
+
+.index-chip {
+    -fx-background-color: #0f1726;
+    -fx-text-fill: #aeeff0;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(0,244,207,0.30);
+    -fx-border-radius: 999;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.add-btn { /* bottom + Add */
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+}
+
+.row-remove { /* “−” button */
+    -fx-background-radius: 8;
+    -fx-padding: 4 10 4 10;
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+}
+/* headers */
+.param-header { /* container if you want spacing tweaks globally */ }
+
+.param-label {
+    -fx-text-fill: -nc-text-subtle;
+    -fx-font-weight: 600;
+}
+
+/* '?' help chip next to labels */
+.help-icon {
+    -fx-background-color: #0f1726;
+    -fx-text-fill: #aeeff0;
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(0,244,207,0.30);
+    -fx-border-radius: 999;
+    -fx-padding: 0;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.help-icon:hover {
+    -fx-text-fill: #00f4cf;
+    -fx-border-color: rgba(0,244,207,0.55);
+}
+.tab-pane:top .tab-header-area { -fx-padding: 0; }
+.tab-pane .tab { -fx-background-color: transparent; -fx-padding: 10 16; }
+.tab-pane .tab .tab-label { -fx-text-fill: #9fb0c8; -fx-font-weight: 600; }
+
+.tab-pane .tab:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #00f4cf transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #e9f6ff;
+    -fx-font-weight: 800;
+}
+.tab-pane .tab:selected .focus-indicator { -fx-border-color: transparent; }
+
+/* Root shadow (optional pseudo drop-shadow for undecorated window) */
+.app-root {
+    -fx-background-insets: 0;
+}
+
+/* Titlebar */
+.titlebar {
+    -fx-background-color: linear-gradient(to right, #0e1524, #0b1120);
+    -fx-border-color: rgba(0,244,207,0.25);
+    -fx-border-width: 0 0 1 0;
+}
+.titlebar-title {
+    -fx-text-fill: #e9f6ff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 700;
+    -fx-opacity: 0.9;
+}
+.titlebar-drag {
+    -fx-min-height: 24; /* ensures decent drag hit area */
+}
+
+/* Window buttons */
+.window-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9bdad0;
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
+    -fx-padding: 2 10 2 10;
+    -fx-background-radius: 8;
+}
+.window-button:hover {
+    -fx-background-color: rgba(0,244,207,0.12);
+    -fx-text-fill: #e9f6ff;
+}
+.window-button.close:hover {
+    -fx-background-color: rgba(255, 85, 85, 0.25);
+    -fx-text-fill: #fff;
+}
